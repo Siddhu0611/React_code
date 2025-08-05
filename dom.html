@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+    
+
+
+    
+
+    <input id="title" type="text" placeholder="title" >
+    <br>
+    <br>
+    <input id="descrption" type="text" placeholder="descrption">
+    <br>
+    <br>
+    <!-- <button onclick="addtodo()">add todo</button> -->
+    <div id="Container">
+        
+    </div>
+
+    <script>
+        // let globalId=1;
+
+        // function markasDone(todoID){
+        //     const parent=document.getElementById(todoID)
+        //     parent.children[2].innerHTML=innerHTML="Done!"
+        // }
+    function createChild(title, description, id) {
+      const child = document.createElement("div");
+      const firstGrandParent = document.createElement("div");
+      firstGrandParent.innerHTML = title;
+      const secondGrandParent = document.createElement("div");
+      secondGrandParent.innerHTML = description;
+      const thirdGrandParent = document.createElement("button");
+      thirdGrandParent.innerHTML = "Mark as done";
+      thirdGrandParent.setAttribute("onclick", `markAsDone(${id})`);
+      child.appendChild(firstGrandParent);
+      child.appendChild(secondGrandParent);
+      child.appendChild(thirdGrandParent)
+      child.setAttribute("id", id);
+      return child;
+    }
+         // document.getElementById("Container").appendChild(outerDiv);
+
+       // State will always be an array
+    // Every element of state would have a title, description and id
+    //
+    //
+    function updateDomAccToState(state) {
+        const parent = document.getElementById("container");
+        parent.innerHTML = "";
+        for (let i = 0; i<state.length; i++) {
+            const child = createChild(state[i].title, state[i].description, state[i].id);
+            parent.appendChild(child);
+        }
+    }
+    window.setInterval(async function() {
+        const res = await fetch("https://sum-server.100xdevs.com/todos")
+        const json = await res.json();
+        
+        updateDomAccToState(json.todos)
+    }, 5000)
+
+
+
+        // function addtodo(){
+        //     const title=document.getElementById("title").value;
+        //     const descrption=document.getElementById("descrption").value;
+        //     const parent =document.getElementById("Container")
+        //     parent.appendChild(createChild(title,descrption,globalId++))
+        //     // console.log(title)
+        //     // console.log(descrption)
+           
+
+
+        //     // // documentcreatelement
+        //     // const outerDiv =document.createElement("div");
+        //     // outerDiv.innerHTML=title;
+        //     // document.getElementById("Container").appendChild(outerDiv);
+           
+
+
+        //     // // second option 
+        //     // const title=document.getElementById("title").value;
+        //     // const descrption=document.getElementById("descrption").value;
+        //     // const originalHtml=document.getElementById("Container").innerHTML;
+        //     // document.getElementById("Container").innerHTML =originalHtml + `
+        //     // <div>
+        //     //     <div>${title}</div>
+        //     //     <div> ${descrption}</div>
+        //     //     <div>mark as done</div>
+
+        //     // </div>`
+
+        // }
+    </script>
+</body>
+
+</html>
